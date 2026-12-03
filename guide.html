@@ -150,13 +150,13 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule) 
     <li><time>01:30</time><b>Direction calls, history comparison, morning note</b><span class="who">script</span>
       <p class="small">Rules turn the latest readings into five direction calls, compare today's conditions with every past episode since the 1940s, and write the "What it means" note. No AI involved.</p></li>
     <li class="model"><time>01:40</time><b>Fact check</b><span class="who model">AI, checked</span>
-      <p class="small">Each news-note sentence is put back next to its source text and checked one at a time. Wrong sentences are replaced by the source's own sentence; unsupported ones are removed.</p></li>
+      <p class="small">Each news-note sentence is first run through the number check, then put next to its source text and checked one at a time. If the note names no page that can be found, it is checked against the night's data and headlines instead. Wrong sentences are replaced by the source's own sentence or removed; anything that could not be checked is marked “not checked”.</p></li>
     <li><time>02:05</time><b>Economy report built</b><span class="who">script</span>
       <p class="small">A second, purely numeric check drops any sentence whose figure does not match the night's data.</p></li>
     <li><time>02:10</time><b>Gold, VFINX and VBMFX reports</b><span class="who">script</span>
-      <p class="small">Full daily price histories are downloaded from Yahoo Finance, the trend lines are fitted and the charts drawn. About one second each. Weekdays only.</p></li>
+      <p class="small">Full daily price histories are downloaded from Yahoo Finance, the trend lines are fitted and the charts drawn. About one second each. Tuesday to Saturday, each covering the previous trading day.</p></li>
     <li class="pub"><time>03:00</time><b>Published</b><span class="who">script</span>
-      <p class="small">Costco's gold bar price is read and compared with the gold trend, then the reports are joined into one page and pushed to the website. A backup build at 06:40 and a second publish at 06:50 catch a late or failed run.</p></li>
+      <p class="small">Costco's gold bar price is read and compared with the gold trend, then the reports are joined into one page and pushed to the website. A backup build at 02:40 and a second publish at 06:50 catch a late or failed run.</p></li>
   </ol>
   <div class="callout">
     <b>No night, no report.</b>
@@ -199,7 +199,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule) 
       <ul>
         <li>Votes compare the latest reading with the previous one (a month earlier for daily series), with a dead band per series. Net +2 or more = rising, &minus;2 or less = falling, otherwise steady; |3| = high confidence.</li>
         <li>Growth: real GDP growth (SAAR), real retail sales, industrial production. Jobs: unemployment, initial claims, Sahm indicator (all inverted). Inflation: CPI, core CPI, core PCE y/y. Rates: fed funds target, 10-yr Treasury, 30-yr mortgage. Recession risk: Sahm, 10y&ndash;3m curve (inverted), Baa&ndash;10y spread.</li>
-        <li>A call stands until its direction changes or 35 days pass, then is scored RIGHT / WRONG / NO CHANGE on its key series. Results accumulate in the scorecard line.</li>
+        <li>A call stands until its direction changes or 35 days pass, then is scored RIGHT / WRONG / NO CHANGE on its key series (one of the numbers that voted for it), but only if a new reading of that number has come out since the call; otherwise it is NOT SCORED and left out of the count. Results accumulate in the scorecard line.</li>
         <li>These are descriptive momentum calls, not forecasts with a model behind them.</li>
       </ul></div>
   </div>
